@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL Christmas Cup — Official Knockout Bracket</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            plPurple: '#37003c',
+            plPurpleDark: '#230026',
+            plCyan: '#00ff85',
+            festiveRed: '#d61c2e',
+            festiveGreen: '#146b3a',
+            champGold: '#f5b82e',
+            stadiumBlue: '#07142b',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Festive Premier League stadium backdrop */
+    body {
+      background: radial-gradient(circle at 50% 0%, #153466 0%, #0a1b38 45%, #050d1d 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f8fafc;
+    }
+
+    /* Stadium floodlight glow orbs */
+    .stadium-lights::before,
+    .stadium-lights::after {
+      content: '';
+      position: fixed;
+      top: -120px;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(90px);
+      opacity: 0.35;
+    }
+
+    .stadium-lights::before {
+      left: -100px;
+      background: radial-gradient(circle, #38bdf8, transparent 70%);
+    }
+
+    .stadium-lights::after {
+      right: -100px;
+      background: radial-gradient(circle, #f5b82e, transparent 70%);
+    }
+
+    /* Snow cap decoration on cards and banners */
+    .snow-cap {
+      position: relative;
+    }
+
+    .snow-cap::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 8px;
+      right: 8px;
+      height: 9px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border-radius: 9999px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Festive ribbon & holly banner accent */
+    .holiday-ribbon {
+      background: linear-gradient(90deg, #8f101d 0%, #d61c2e 50%, #8f101d 100%);
+      box-shadow: 0 6px 18px rgba(214, 28, 46, 0.35);
+    }
+
+    /* Shimmer animation for championship badges */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(90deg, #d97706 0%, #fde047 25%, #f59e0b 50%, #fef08a 75%, #d97706 100%);
+      background-size: 200% auto;
+      animation: goldShimmer 4s linear infinite;
+    }
+
+    /* Subtle floating motion for trophies */
+    @keyframes trophyFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    .trophy-float {
+      animation: trophyFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Hide native number input spinners */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Bracket connector lines on desktop */
+    @media (min-width: 1280px) {
+      .connector-qf-top,
+      .connector-qf-bottom,
+      .connector-qf-left-top,
+      .connector-qf-left-bottom {
+        position: relative;
+      }
+
+      .connector-qf-top::after {
+        content: '';
+        position: absolute;
+        right: -24px;
+        top: 50%;
+        width: 24px;
+        height: 58%;
+        border-top: 2px solid rgba(255, 255, 255, 0.28);
+        border-right: 2px solid rgba(255, 255, 255, 0.28);
+        border-top-right-radius: 10px;
+        pointer-events: none;
+      }
+
+      .connector-qf-bottom::after {
+        content: '';
+        position: absolute;
+        right: -24px;
+        bottom: 50%;
+        width: 24px;
+        height: 58%;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+        border-right: 2px solid rgba(255, 255, 255, 0.28);
+        border-bottom-right-radius: 10px;
+        pointer-events: none;
+      }
+
+      .connector-qf-left-top::after {
+        content: '';
+        position: absolute;
+        left: -24px;
+        top: 50%;
+        width: 24px;
+        height: 58%;
+        border-top: 2px solid rgba(255, 255, 255, 0.28);
+        border-left: 2px solid rgba(255, 255, 255, 0.28);
+        border-top-left-radius: 10px;
+        pointer-events: none;
+      }
+
+      .connector-qf-left-bottom::after {
+        content: '';
+        position: absolute;
+        left: -24px;
+        bottom: 50%;
+        width: 24px;
+        height: 58%;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+        border-left: 2px solid rgba(255, 255, 255, 0.28);
+        border-bottom-left-radius: 10px;
+        pointer-events: none;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #07142b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #37003c;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body class="stadium-lights selection:bg-festiveRed selection:text-white">
+
+  <!-- Full-Screen Falling Snow & Confetti Canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-20 max-w-[1520px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- TOP ACCESS & SHAREABLE LINK BAR -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 px-4 py-2.5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 shadow-lg">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Sync Status Pill -->
+        <span id="syncStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="syncStatusText">Link &amp; Storage Ready</span>
+        </span>
+
+        <!-- Current Role Badge (Viewer Default vs Commissioner) -->
+        <span id="roleBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-white/15 text-sky-200 text-xs font-bold">
+          <i class="fa-solid fa-eye text-sky-400"></i>
+          <span>Viewer Mode (Read-Only)</span>
+        </span>
+      </div>
+
+      <!-- Right Controls: Copy Shareable Bracket Link & Commissioner Login -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="copyShareableBracketLink()"
+          class="px-3.5 py-1.5 rounded-xl bg-festiveGreen hover:bg-emerald-700 border border-emerald-300/35 text-white font-bold text-xs transition flex items-center gap-1.5 shadow"
+        >
+          <i class="fa-solid fa-share-nodes text-amber-300"></i>
+          <span>Copy Shareable Link</span>
+        </button>
+
+        <button
+          id="commissionerBtn"
+          type="button"
+          onclick="toggleCommissionerModal()"
+          class="px-3.5 py-1.5 rounded-xl bg-plPurple hover:bg-purple-900 border border-purple-300/30 text-white font-bold text-xs transition flex items-center gap-1.5 shadow"
+        >
+          <i id="commissionerBtnIcon" class="fa-solid fa-lock text-amber-300"></i>
+          <span id="commissionerBtnText">Commissioner Login</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FESTIVE PREMIER LEAGUE HEADER -->
+    <header class="text-center mb-6">
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-2">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-plPurple/90 border border-white/20 text-xs font-bold tracking-wider uppercase shadow">
+          <i class="fa-solid fa-snowflake text-sky-300"></i>
+          Premier League Fantasy Knockout Stage
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-950/90 border border-red-400/40 text-red-200 text-xs font-semibold shadow">
+          <i class="fa-solid fa-ban text-red-400"></i>
+          Eliminated in Qualifying: <strong class="text-white">#9 Kross</strong> (256 tiebreaker pts)
+        </span>
+      </div>
+
+      <!-- Crest + Title + Trophy Accent -->
+      <div class="flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-6 my-2">
+        <!-- Premier League Lion Crest with Santa Hat -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Premier League Lion with Santa Hat">
+            <circle cx="60" cy="68" r="42" fill="#37003c" stroke="#ffffff" stroke-width="4" />
+            <path d="M40 64 L46 50 L54 58 L60 47 L66 58 L74 50 L80 64 L76 82 L60 90 L44 82 Z" fill="#00ff85" />
+            <circle cx="53" cy="68" r="3" fill="#37003c" />
+            <circle cx="67" cy="68" r="3" fill="#37003c" />
+            <path d="M55 77 Q60 82 65 77" stroke="#37003c" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M26 42 Q55 6 94 34 L82 46 Q55 32 32 48 Z" fill="#d61c2e" stroke="#ffffff" stroke-width="2" />
+            <rect x="23" y="39" width="66" height="12" rx="6" fill="#ffffff" />
+            <circle cx="96" cy="36" r="9" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.75)]">
+            <span class="text-white">FPL</span>
+            <span class="text-festiveRed">CHRISTMAS</span>
+            <span class="text-emerald-400">CUP</span>
+          </h1>
+
+          <!-- Holiday Wooden & Ribbon Sub-Banner -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-1.5 px-5 py-1.5 rounded-xl holiday-ribbon border-2 border-amber-300/70 shadow-xl">
+            <i class="fa-solid fa-gifts text-amber-200"></i>
+            <span class="font-display text-sm sm:text-lg tracking-widest uppercase text-white font-bold">
+              Official Knockout Bracket • Top 8 Seeds
+            </span>
+            <i class="fa-solid fa-snowflake text-sky-200"></i>
+          </div>
+        </div>
+
+        <!-- Gold Cup with Santa Hat Accent -->
+        <div class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/75 border border-amber-400/35 shadow-lg">
+          <svg viewBox="0 0 120 120" class="w-12 h-12 shrink-0" aria-label="Gold Cup with Santa Hat">
+            <defs>
+              <linearGradient id="headerCupGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="50%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+            <path d="M35 45 C15 45, 15 72, 38 72" fill="none" stroke="url(#headerCupGold)" stroke-width="6" stroke-linecap="round" />
+            <path d="M85 45 C105 45, 105 72, 82 72" fill="none" stroke="url(#headerCupGold)" stroke-width="6" stroke-linecap="round" />
+            <path d="M34 38 L86 38 L78 78 C75 90, 45 90, 42 78 Z" fill="url(#headerCupGold)" stroke="#78350f" stroke-width="2" />
+            <rect x="54" y="86" width="12" height="16" fill="url(#headerCupGold)" />
+            <rect x="40" y="100" width="40" height="10" rx="3" fill="#37003c" stroke="#f5b82e" stroke-width="2" />
+            <path d="M32 34 Q58 5 88 28 L78 38 Q56 26 36 39 Z" fill="#d61c2e" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="30" y="32" width="56" height="9" rx="4.5" fill="#ffffff" />
+            <circle cx="90" cy="30" r="7" fill="#ffffff" />
+          </svg>
+          <div class="text-left">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Default PIN</div>
+            <div class="font-mono text-xs font-bold text-white">2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION TOOLBAR (NO Simulator, NO Trash Talk, NO Hype) -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-5">
+        <button
+          id="refreshLiveBtn"
+          type="button"
+          onclick="refreshAllLinkedFplScores()"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-festiveGreen hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-xs sm:text-sm shadow-lg border border-emerald-300/30 transition transform active:scale-95 flex items-center gap-2"
+        >
+          <i id="refreshSpinIcon" class="fa-solid fa-arrows-rotate text-amber-300"></i>
+          <span>Refresh Live FPL Scores</span>
+        </button>
+
+        <!-- Auto-Refresh Toggle -->
+        <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 cursor-pointer select-none shadow">
+          <input id="autoRefreshToggle" type="checkbox" onchange="toggleAutoRefresh(this.checked)" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+          <span>Auto-Refresh (60s)</span>
+        </label>
+
+        <!-- Commissioner-Only: Link FPL Team IDs -->
+        <button
+          id="openFplConfigBtn"
+          type="button"
+          onclick="openFplConfigModal()"
+          class="hidden px-4 py-2.5 rounded-xl bg-plPurple hover:bg-purple-900 text-white font-bold text-xs sm:text-sm shadow-lg border border-purple-300/30 transition transform active:scale-95 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-id-badge text-plCyan"></i>
+          <span>Link FPL Lineups / Team IDs</span>
+        </button>
+
+        <!-- Group Chat Summary Copy Button -->
+        <button
+          type="button"
+          onclick="exportGroupChatSummary()"
+          class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg border border-amber-200 transition transform active:scale-95 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-comment-dots"></i>
+          <span>Copy Group Chat Summary</span>
+        </button>
+
+        <!-- Commissioner-Only: Reset Bracket -->
+        <button
+          id="resetBracketBtn"
+          type="button"
+          onclick="openResetConfirmModal()"
+          class="hidden px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-red-900/90 text-slate-200 hover:text-white font-bold text-xs sm:text-sm shadow-lg border border-white/15 transition transform active:scale-95 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-rotate-left text-red-400"></i>
+          <span>Reset Bracket</span>
+        </button>
+      </div>
+
+      <!-- Last Updated / Info Line -->
+      <p id="lastUpdatedLabel" class="text-xs text-sky-200/80 mt-2.5">
+        Anyone opening this link views in Read-Only mode • Commissioner PIN defaults to <strong class="text-amber-300 font-mono">2026</strong> (customizable).
+      </p>
+    </header>
+
+    <!-- TOP 8 SEEDS STRIP -->
+    <section class="mb-6 bg-slate-900/75 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4 shadow-xl snow-cap">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-ranking-star"></i> Official Top 8 Knockout Seeds
+        </span>
+        <span class="text-[11px] text-slate-300">
+          Tiebreaker Advance: <strong>#7 Nick (316)</strong> &amp; <strong>#8 Drew (288)</strong> • Eliminated: <strong>#9 Kross (256)</strong>
+        </span>
+      </div>
+      <div id="seedStrip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SYMMETRICAL KNOCKOUT BRACKET (QF -> SF -> GRAND FINAL -> SF <- QF) -->
+    <section id="symmetricalBracket" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-12 gap-6 items-center mt-2">
+
+      <!-- COL 1: Left Quarterfinals (QF1 & QF2) -->
+      <div class="xl:col-span-3 flex flex-col gap-6">
+        <div class="flex items-center justify-between px-1">
+          <span class="px-3 py-1 rounded-full bg-plPurple border border-white/20 text-xs font-extrabold uppercase tracking-wider text-plCyan">
+            Quarterfinals • Side A
+          </span>
+          <span id="qfHeaderLabelA" class="text-xs text-slate-300 font-bold">GW 15</span>
+        </div>
+        <div id="slot-qf1" class="connector-qf-top"></div>
+        <div id="slot-qf2" class="connector-qf-bottom"></div>
+      </div>
+
+      <!-- COL 2: Left Semifinal (SF1) -->
+      <div class="xl:col-span-2 flex flex-col gap-4">
+        <div class="text-center">
+          <span id="sfHeaderLabelA" class="px-3 py-1 rounded-full bg-festiveGreen border border-emerald-300/30 text-xs font-extrabold uppercase tracking-wider text-white">
+            Semifinal 1 • GW 16
+          </span>
+        </div>
+        <div id="slot-sf1"></div>
+      </div>
+
+      <!-- COL 3: GRAND FINAL & CHAMPIONSHIP TROPHY -->
+      <div class="xl:col-span-2 flex flex-col items-center gap-4 order-first lg:col-span-2 xl:col-span-2 xl:order-none">
+        <div class="w-full rounded-2xl bg-gradient-to-b from-amber-500/20 via-plPurple/90 to-slate-950/95 border-2 border-amber-400/70 p-4 text-center shadow-[0_0_35px_rgba(245,184,46,0.28)] snow-cap">
+          <div class="trophy-float inline-block mb-1">
+            <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto drop-shadow-[0_4px_10px_rgba(245,184,46,0.6)]" aria-label="Championship Trophy with Santa Hat">
+              <defs>
+                <linearGradient id="cupGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="45%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+              <path d="M35 45 C15 45, 15 72, 38 72" fill="none" stroke="url(#cupGold)" stroke-width="6" stroke-linecap="round" />
+              <path d="M85 45 C105 45, 105 72, 82 72" fill="none" stroke="url(#cupGold)" stroke-width="6" stroke-linecap="round" />
+              <path d="M34 38 L86 38 L78 78 C75 90, 45 90, 42 78 Z" fill="url(#cupGold)" stroke="#78350f" stroke-width="2" />
+              <rect x="54" y="86" width="12" height="16" fill="url(#cupGold)" />
+              <rect x="40" y="100" width="40" height="10" rx="3" fill="#1e1b4b" stroke="#f5b82e" stroke-width="2" />
+              <path d="M32 34 Q58 5 88 28 L78 38 Q56 26 36 39 Z" fill="#d61c2e" stroke="#ffffff" stroke-width="1.5" />
+              <rect x="30" y="32" width="56" height="9" rx="4.5" fill="#ffffff" />
+              <circle cx="90" cy="30" r="7" fill="#ffffff" />
+            </svg>
+          </div>
+          <h2 class="font-display text-lg sm:text-xl font-bold uppercase tracking-wider text-amber-300">
+            Christmas Cup Final
+          </h2>
+          <p id="finalSubLabel" class="text-[11px] uppercase tracking-widest text-amber-100/80 font-semibold">
+            Gameweek 17 Championship
+          </p>
+
+          <!-- Champion Banner (Visible when Grand Final has a winner) -->
+          <div id="championBanner" class="hidden mt-3 pt-3 border-t border-amber-400/40">
+            <span class="inline-block px-2.5 py-0.5 rounded-full gold-shimmer text-slate-950 font-black text-[10px] uppercase tracking-widest mb-1">
+              <i class="fa-solid fa-crown mr-1"></i> Official Champion
+            </span>
+            <div id="championNameDisplay" class="font-display text-2xl font-bold text-white tracking-wide">
+              —
+            </div>
+            <button
+              type="button"
+              onclick="openChampionModal()"
+              class="mt-2 w-full py-1.5 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider transition"
+            >
+              <i class="fa-solid fa-trophy mr-1"></i> View Podium
+            </button>
+          </div>
+        </div>
+
+        <!-- Grand Final Matchup Card -->
+        <div id="slot-final" class="w-full"></div>
+      </div>
+
+      <!-- COL 4: Right Semifinal (SF2) -->
+      <div class="xl:col-span-2 flex flex-col gap-4">
+        <div class="text-center">
+          <span id="sfHeaderLabelB" class="px-3 py-1 rounded-full bg-festiveGreen border border-emerald-300/30 text-xs font-extrabold uppercase tracking-wider text-white">
+            Semifinal 2 • GW 16
+          </span>
+        </div>
+        <div id="slot-sf2"></div>
+      </div>
+
+      <!-- COL 5: Right Quarterfinals (QF3 & QF4) -->
+      <div class="xl:col-span-3 flex flex-col gap-6">
+        <div class="flex items-center justify-between px-1">
+          <span id="qfHeaderLabelB" class="text-xs text-slate-300 font-bold">GW 15</span>
+          <span class="px-3 py-1 rounded-full bg-plPurple border border-white/20 text-xs font-extrabold uppercase tracking-wider text-plCyan">
+            Quarterfinals • Side B
+          </span>
+        </div>
+        <div id="slot-qf3" class="connector-qf-left-top"></div>
+        <div id="slot-qf4" class="connector-qf-left-bottom"></div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-10 pt-4 border-t border-white/10 text-center text-xs text-slate-400 pb-6 space-y-1">
+      <p class="font-semibold text-slate-300">
+        FPL Christmas Cup — Official Knockout Bracket • Top 8 Qualified • #9 Kross Eliminated in Tiebreaker (256 pts)
+      </p>
+      <p>
+        Shareable via link state &amp; local browser storage (with optional live sync when hosted with Firebase config).
+      </p>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: COMMISSIONER PIN LOGIN / CUSTOMIZE MODAL
+       ======================================================================== -->
+  <div id="commissionerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-3xl bg-slate-900 border border-purple-400/40 p-6 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeCommissionerModal()"
+        aria-label="Close Commissioner Modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-plPurple border border-purple-300/30 flex items-center justify-center text-amber-300 text-lg">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold uppercase text-white">Commissioner Login</h3>
+          <p class="text-xs text-slate-400">Default PIN is <span class="font-mono text-amber-300 font-bold">2026</span> unless customized.</p>
+        </div>
+      </div>
+
+      <form onsubmit="submitCommissionerPin(event)" class="space-y-4">
+        <div>
+          <label for="commPinInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Commissioner PIN
+          </label>
+          <input
+            id="commPinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="16"
+            required
+            placeholder="Enter PIN (default: 2026)"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/20 text-white font-mono text-lg tracking-widest focus:border-plCyan focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="commNewPinInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Optional: Change PIN After Unlock
+          </label>
+          <input
+            id="commNewPinInput"
+            type="text"
+            maxlength="16"
+            placeholder="Leave blank to keep current PIN"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-white font-mono text-sm focus:border-amber-400 focus:outline-none"
+          />
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+            Unlock Editing
+          </button>
+          <button type="button" onclick="closeCommissionerModal()" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-sm transition">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: LINK FPL TEAM ENTRY IDs (COMMISSIONER ONLY)
+       ======================================================================== -->
+  <div id="fplConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 border border-white/20 p-6 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeFplConfigModal()"
+        aria-label="Close FPL Config Modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="mb-4 pr-8">
+        <h3 class="font-display text-2xl font-bold uppercase text-white flex items-center gap-2">
+          <i class="fa-solid fa-id-badge text-plCyan"></i> Link FPL Entry IDs &amp; Lineups
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Enter official FPL Entry IDs (from <code class="text-plCyan bg-slate-950 px-1.5 py-0.5 rounded">fantasy.premierleague.com/entry/<strong>ID</strong>/event/15</code>). If a browser blocks direct FPL API calls, realistic festive demo lineups are provided automatically so you can test or inspect squads immediately.
+        </p>
+      </div>
+
+      <!-- Round Gameweek Mapping -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5 p-3.5 rounded-2xl bg-slate-950/80 border border-white/10">
+        <div>
+          <label for="gw-qf" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Quarterfinals GW</label>
+          <input id="gw-qf" type="number" min="1" max="38" value="15" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/20 text-white font-bold text-sm" />
+        </div>
+        <div>
+          <label for="gw-sf" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Semifinals GW</label>
+          <input id="gw-sf" type="number" min="1" max="38" value="16" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/20 text-white font-bold text-sm" />
+        </div>
+        <div>
+          <label for="gw-final" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Grand Final GW</label>
+          <input id="gw-final" type="number" min="1" max="38" value="17" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/20 text-white font-bold text-sm" />
+        </div>
+      </div>
+
+      <!-- 8 Managers Entry ID Form -->
+      <div id="fplSeedInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-white/10">
+        <button type="button" onclick="closeFplConfigModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+          Cancel
+        </button>
+        <button type="button" onclick="saveFplEntryIdsAndFetch()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          Save &amp; Sync Scores
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: LINEUP MODAL (STARTING XI, BENCH, CAPTAIN, SCORE)
+       ======================================================================== -->
+  <div id="lineupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 border border-white/20 p-5 sm:p-6 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeLineupModal()"
+        aria-label="Close Lineup Modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="lineupModalHeader" class="mb-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="lineupModalBody" class="space-y-4">
+        <!-- Starting XI, Bench, Captain & Score Details -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: CHAMPIONSHIP PODIUM MODAL
+       ======================================================================== -->
+  <div id="championModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="relative w-full max-w-lg rounded-3xl bg-gradient-to-b from-plPurple via-slate-900 to-slate-950 border-2 border-amber-400 p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(245,184,46,0.45)] snow-cap">
+      <button
+        type="button"
+        onclick="closeChampionModal()"
+        aria-label="Close Champion Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full gold-shimmer text-slate-950 font-black text-xs uppercase tracking-widest mb-4">
+        <i class="fa-solid fa-crown"></i> Official Cup Winner
+      </div>
+
+      <div class="trophy-float my-2">
+        <i class="fa-solid fa-trophy text-6xl sm:text-7xl text-amber-400 drop-shadow-[0_0_25px_rgba(245,184,46,0.8)]"></i>
+      </div>
+
+      <h2 id="modalChampName" class="font-display text-4xl sm:text-5xl font-bold uppercase text-white tracking-wide mt-2">
+        —
+      </h2>
+      <p id="modalChampSubtitle" class="text-amber-300 font-semibold text-sm sm:text-base mt-1">
+        FPL Christmas Cup Champion
+      </p>
+
+      <div id="modalChampPath" class="mt-5 p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200 space-y-1">
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <button type="button" onclick="exportGroupChatSummary()" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-comment-dots"></i> Copy Group Chat Summary
+        </button>
+        <button type="button" onclick="closeChampionModal()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition">
+          Back to Bracket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: RESET CONFIRMATION MODAL (NO browser confirm())
+       ======================================================================== -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-red-400/40 p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-red-950 border border-red-400/40 text-red-400 flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold uppercase text-white">Reset Knockout Bracket?</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+        This clears all scores, match statuses, and winners back to the Top 8 seeds. Linked FPL Entry IDs and PIN remain saved.
+      </p>
+      <div class="flex gap-2.5 mt-5">
+        <button type="button" onclick="confirmResetBracket()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition">
+          Yes, Reset
+        </button>
+        <button type="button" onclick="closeResetConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Textarea for Reliable Clipboard Copy -->
+  <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (URL HASH/QUERY + LOCALSTORAGE + OPTIONAL FIREBASE)
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_COMMISSIONER_PIN = '2026';
+    const LOCAL_STORAGE_KEY = 'fpl_christmas_cup_bracket_v2';
+
+    const OFFICIAL_SEEDS = [
+      { seed: 1, name: 'Page',    qualPts: 15, tiebreaker: null },
+      { seed: 2, name: 'Tommy',   qualPts: 15, tiebreaker: null },
+      { seed: 3, name: 'Cameron', qualPts: 12, tiebreaker: null },
+      { seed: 4, name: 'Benio',   qualPts: 11, tiebreaker: null },
+      { seed: 5, name: 'Sammy',   qualPts: 10, tiebreaker: null },
+      { seed: 6, name: 'Jack',    qualPts: 10, tiebreaker: null },
+      { seed: 7, name: 'Nick',    qualPts: 9,  tiebreaker: 316 },
+      { seed: 8, name: 'Drew',    qualPts: 9,  tiebreaker: 288 }
+    ];
+
+    function buildDefaultState(existingFplIds = null, existingGws = null, existingPin = DEFAULT_COMMISSIONER_PIN) {
+      const fplIds = existingFplIds || {
+        1: '', 2: '', 3: '', 4: '', 5: '', 6: '', 7: '', 8: ''
+      };
+      const roundGws = existingGws || { qf: 15, sf: 16, final: 17 };
+
+      return {
+        commissionerPin: existingPin || DEFAULT_COMMISSIONER_PIN,
+        roundGws,
+        fplIds,
+        lastSyncedAt: null,
+        matches: {
+          qf1: {
+            id: 'qf1',
+            roundKey: 'qf',
+            round: 'Quarterfinal 1',
+            shortLabel: 'QF1',
+            nextMatch: 'sf1',
+            nextSlot: 'top',
+            status: 'UPCOMING',
+            top: { seed: 1, name: 'Page', score: '', hit: 0, lineup: null },
+            bottom: { seed: 8, name: 'Drew', score: '', hit: 0, lineup: null },
+            winner: null
+          },
+          qf2: {
+            id: 'qf2',
+            roundKey: 'qf',
+            round: 'Quarterfinal 2',
+            shortLabel: 'QF2',
+            nextMatch: 'sf1',
+            nextSlot: 'bottom',
+            status: 'UPCOMING',
+            top: { seed: 4, name: 'Benio', score: '', hit: 0, lineup: null },
+            bottom: { seed: 5, name: 'Sammy', score: '', hit: 0, lineup: null },
+            winner: null
+          },
+          qf3: {
+            id: 'qf3',
+            roundKey: 'qf',
+            round: 'Quarterfinal 3',
+            shortLabel: 'QF3',
+            nextMatch: 'sf2',
+            nextSlot: 'top',
+            status: 'UPCOMING',
+            top: { seed: 2, name: 'Tommy', score: '', hit: 0, lineup: null },
+            bottom: { seed: 7, name: 'Nick', score: '', hit: 0, lineup: null },
+            winner: null
+          },
+          qf4: {
+            id: 'qf4',
+            roundKey: 'qf',
+            round: 'Quarterfinal 4',
+            shortLabel: 'QF4',
+            nextMatch: 'sf2',
+            nextSlot: 'bottom',
+            status: 'UPCOMING',
+            top: { seed: 3, name: 'Cameron', score: '', hit: 0, lineup: null },
+            bottom: { seed: 6, name: 'Jack', score: '', hit: 0, lineup: null },
+            winner: null
+          },
+          sf1: {
+            id: 'sf1',
+            roundKey: 'sf',
+            round: 'Semifinal 1',
+            shortLabel: 'SF1',
+            nextMatch: 'final',
+            nextSlot: 'top',
+            status: 'UPCOMING',
+            top: null,
+            bottom: null,
+            winner: null
+          },
+          sf2: {
+            id: 'sf2',
+            roundKey: 'sf',
+            round: 'Semifinal 2',
+            shortLabel: 'SF2',
+            nextMatch: 'final',
+            nextSlot: 'bottom',
+            status: 'UPCOMING',
+            top: null,
+            bottom: null,
+            winner: null
+          },
+          final: {
+            id: 'final',
+            roundKey: 'final',
+            round: 'Christmas Cup Final',
+            shortLabel: 'FINAL',
+            nextMatch: null,
+            nextSlot: null,
+            status: 'UPCOMING',
+            top: null,
+            bottom: null,
+            winner: null
+          }
+        }
+      };
+    }
+
+    let appState = buildDefaultState();
+    let isCommissioner = false;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let bracketDocRef = null;
+    let autoRefreshInterval = null;
+    let bootstrapCache = null;
+
+    function mergeWithDefaults(remoteData) {
+      const def = buildDefaultState();
+      return {
+        ...def,
+        ...(remoteData || {}),
+        commissionerPin: (remoteData && remoteData.commissionerPin) || DEFAULT_COMMISSIONER_PIN,
+        roundGws: { ...def.roundGws, ...((remoteData && remoteData.roundGws) || {}) },
+        fplIds: { ...def.fplIds, ...((remoteData && remoteData.fplIds) || {}) },
+        matches: {
+          qf1: { ...def.matches.qf1, ...((remoteData && remoteData.matches && remoteData.matches.qf1) || {}) },
+          qf2: { ...def.matches.qf2, ...((remoteData && remoteData.matches && remoteData.matches.qf2) || {}) },
+          qf3: { ...def.matches.qf3, ...((remoteData && remoteData.matches && remoteData.matches.qf3) || {}) },
+          qf4: { ...def.matches.qf4, ...((remoteData && remoteData.matches && remoteData.matches.qf4) || {}) },
+          sf1: { ...def.matches.sf1, ...((remoteData && remoteData.matches && remoteData.matches.sf1) || {}) },
+          sf2: { ...def.matches.sf2, ...((remoteData && remoteData.matches && remoteData.matches.sf2) || {}) },
+          final: { ...def.matches.final, ...((remoteData && remoteData.matches && remoteData.matches.final) || {}) }
+        }
+      };
+    }
+
+    /* ========================================================================
+       URL HASH / QUERY STATE ENCODING & DECODING FOR SHAREABLE LINKS
+       ======================================================================== */
+    function encodeStateToBase64Url(stateObj) {
+      try {
+        // Strip large cached player arrays if needed to keep URL compact while keeping scores & winners
+        const slimMatches = {};
+        Object.keys(stateObj.matches).forEach(k => {
+          const m = stateObj.matches[k];
+          slimMatches[k] = {
+            ...m,
+            top: m.top ? { ...m.top, lineup: m.top.lineup ? { ...m.top.lineup, squad: m.top.lineup.squad ? m.top.lineup.squad.slice(0, 15) : [] } : null } : null,
+            bottom: m.bottom ? { ...m.bottom, lineup: m.bottom.lineup ? { ...m.bottom.lineup, squad: m.bottom.lineup.squad ? m.bottom.lineup.squad.slice(0, 15) : [] } : null } : null
+          };
+        });
+        const payload = {
+          roundGws: stateObj.roundGws,
+          fplIds: stateObj.fplIds,
+          lastSyncedAt: stateObj.lastSyncedAt,
+          matches: slimMatches
+        };
+        const jsonStr = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) {
+        console.warn('Could not encode URL state:', e);
+        return '';
+      }
+    }
+
+    function decodeStateFromBase64Url(encodedStr) {
+      if (!encodedStr) return null;
+      try {
+        let base64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonStr);
+      } catch (e) {
+        console.warn('Could not decode URL state:', e);
+        return null;
+      }
+    }
+
+    function loadStateFromUrlOrStorage() {
+      // 1. Check URL query (?bracket=...) or hash (#bracket=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryEncoded = urlParams.get('bracket');
+      const hashMatch = window.location.hash.match(/bracket=([A-Za-z0-9\-_]+)/);
+      const encoded = queryEncoded || (hashMatch ? hashMatch[1] : null);
+
+      if (encoded) {
+        const parsed = decodeStateFromBase64Url(encoded);
+        if (parsed) {
+          return { state: mergeWithDefaults(parsed), source: 'Shareable Link' };
+        }
+      }
+
+      // 2. Fallback to localStorage
+      try {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (saved) {
+          return { state: mergeWithDefaults(JSON.parse(saved)), source: 'Saved Browser State' };
+        }
+      } catch (e) {
+        console.warn('localStorage read error:', e);
+      }
+
+      return { state: buildDefaultState(), source: 'Default Top 8 Seeds' };
+    }
+
+    function saveStateLocallyAndHash(stateObj) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {
+        console.warn('localStorage write error:', e);
+      }
+      const encoded = encodeStateToBase64Url(stateObj);
+      if (encoded && encoded.length < 16000) {
+        const nextHash = `#bracket=${encoded}`;
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash);
+        }
+      }
+    }
+
+    window.copyShareableBracketLink = function () {
+      saveStateLocallyAndHash(appState);
+      const shareUrl = window.location.href;
+      copyTextSafe(shareUrl, 'Shareable bracket link copied! Viewers open it in Read-Only mode.');
+    };
+
+    /* ========================================================================
+       OPTIONAL FIREBASE SYNC + LOCAL/URL PERSISTENCE
+       ======================================================================== */
+    async function initPersistence() {
+      const loaded = loadStateFromUrlOrStorage();
+      appState = loaded.state;
+      saveStateLocallyAndHash(appState);
+      updateSyncPill(`Ready (${loaded.source})`, 'emerald');
+      renderAll();
+
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'fpl-christmas-cup';
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        bracketDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'fpl_christmas_cup', 'official_bracket_v2');
+        const snap = await getDoc(bracketDocRef);
+        if (!snap.exists()) {
+          await setDoc(bracketDocRef, appState);
+        } else {
+          // Prefer URL bracket state if explicitly shared in link; otherwise merge cloud state
+          const hasExplicitUrlBracket =
+            new URLSearchParams(window.location.search).has('bracket') ||
+            /bracket=[A-Za-z0-9\-_]+/.test(window.location.hash);
+          if (!hasExplicitUrlBracket) {
+            appState = mergeWithDefaults(snap.data());
+            saveStateLocallyAndHash(appState);
+            renderAll();
+          }
+        }
+
+        onSnapshot(
+          bracketDocRef,
+          (snapshot) => {
+            if (snapshot.exists() && !isCommissioner) {
+              appState = mergeWithDefaults(snapshot.data());
+              saveStateLocallyAndHash(appState);
+              renderAll();
+            }
+            updateSyncPill('Live Cloud Synced', 'emerald');
+          },
+          (err) => {
+            console.warn('Firestore snapshot warning:', err);
+            updateSyncPill('Link & Local Sync', 'emerald');
+          }
+        );
+      } catch (err) {
+        console.warn('Optional cloud sync skipped (using link + local storage):', err);
+      }
+    }
+
+    async function persistState() {
+      saveStateLocallyAndHash(appState);
+      renderAll();
+
+      if (db && currentUser && bracketDocRef) {
+        try {
+          await setDoc(bracketDocRef, appState);
+        } catch (err) {
+          console.warn('Cloud write skipped:', err);
+        }
+      }
+    }
+
+    function updateSyncPill(label, color) {
+      const pill = document.getElementById('syncStatusPill');
+      const text = document.getElementById('syncStatusText');
+      if (!pill || !text) return;
+      text.textContent = label;
+      if (color === 'emerald') {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-200 text-xs font-bold';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/90 border border-amber-400/40 text-amber-200 text-xs font-bold';
+      }
+    }
+
+    /* ========================================================================
+       ROLE-BASED ACCESS: VIEWER MODE DEFAULT VS COMMISSIONER PIN UNLOCK
+       ======================================================================== */
+    window.toggleCommissionerModal = function () {
+      if (isCommissioner) {
+        isCommissioner = false;
+        updateRoleUI();
+        renderAll();
+        showToast('Switched back to Read-Only Viewer Mode.');
+        return;
+      }
+
+      document.getElementById('commPinInput').value = '';
+      document.getElementById('commNewPinInput').value = '';
+      const modal = document.getElementById('commissionerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('commPinInput').focus(), 50);
+    };
+
+    window.closeCommissionerModal = function () {
+      const modal = document.getElementById('commissionerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.submitCommissionerPin = async function (e) {
+      e.preventDefault();
+      const enteredPin = document.getElementById('commPinInput').value.trim();
+      const newPin = document.getElementById('commNewPinInput').value.trim();
+      const currentPin = String(appState.commissionerPin || DEFAULT_COMMISSIONER_PIN);
+
+      if (enteredPin !== currentPin) {
+        showToast('Incorrect PIN. Default Commissioner PIN is 2026.');
+        return;
+      }
+
+      if (newPin && newPin.length >= 3) {
+        appState.commissionerPin = newPin;
+        showToast(`PIN updated to "${newPin}" & Commissioner Mode unlocked!`);
+      } else {
+        showToast('Commissioner Mode unlocked! You can now edit scores & advance winners.');
+      }
+
+      isCommissioner = true;
+      closeCommissionerModal();
+      updateRoleUI();
+      await persistState();
+    };
+
+    function updateRoleUI() {
+      const badge = document.getElementById('roleBadge');
+      const btn = document.getElementById('commissionerBtn');
+      const btnIcon = document.getElementById('commissionerBtnIcon');
+      const btnText = document.getElementById('commissionerBtnText');
+      const fplConfigBtn = document.getElementById('openFplConfigBtn');
+      const resetBtn = document.getElementById('resetBracketBtn');
+
+      if (isCommissioner) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs font-bold';
+        badge.innerHTML = '<i class="fa-solid fa-crown text-amber-400"></i><span>Commissioner Mode (Editable)</span>';
+
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow';
+        btnIcon.className = 'fa-solid fa-lock-open';
+        btnText.textContent = 'Lock Viewer Mode';
+
+        fplConfigBtn.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-white/15 text-sky-200 text-xs font-bold';
+        badge.innerHTML = '<i class="fa-solid fa-eye text-sky-400"></i><span>Viewer Mode (Read-Only)</span>';
+
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-plPurple hover:bg-purple-900 border border-purple-300/30 text-white font-bold text-xs transition flex items-center gap-1.5 shadow';
+        btnIcon.className = 'fa-solid fa-lock text-amber-300';
+        btnText.textContent = 'Commissioner Login';
+
+        fplConfigBtn.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    /* ========================================================================
+       LIVE FPL API FETCH + GRACEFUL DEMO / FALLBACK LINEUP GENERATOR
+       ======================================================================== */
+    async function fetchFplJsonWithCorsFallback(endpointPath) {
+      const targetUrl = `https://fantasy.premierleague.com/api/${endpointPath}`;
+      const proxies = [
+        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`
+      ];
+
+      for (const buildUrl of proxies) {
+        try {
+          const res = await fetch(buildUrl(targetUrl), { cache: 'no-store' });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data) return data;
+        } catch (err) {
+          // Try next proxy
+        }
+      }
+      throw new Error('FPL API unreachable in browser environment');
+    }
+
+    function buildDemoLineupForManager(seed, managerName, gw, entryId, existingScore) {
+      const poolBySeed = {
+        1: [
+          { name: 'Raya', team: 'ARS', pos: 'GKP', raw: 6, cap: false, vc: false },
+          { name: 'Saliba', team: 'ARS', pos: 'DEF', raw: 7, cap: false, vc: false },
+          { name: 'Trent', team: 'LIV', pos: 'DEF', raw: 8, cap: false, vc: false },
+          { name: 'Gvardiol', team: 'MCI', pos: 'DEF', raw: 5, cap: false, vc: false },
+          { name: 'M.Salah', team: 'LIV', pos: 'MID', raw: 12, cap: true, vc: false },
+          { name: 'Saka', team: 'ARS', pos: 'MID', raw: 9, cap: false, vc: true },
+          { name: 'Palmer', team: 'CHE', pos: 'MID', raw: 10, cap: false, vc: false },
+          { name: 'Mbeumo', team: 'BRE', pos: 'MID', raw: 6, cap: false, vc: false },
+          { name: 'Isak', team: 'NEW', pos: 'FWD', raw: 8, cap: false, vc: false },
+          { name: 'Wissa', team: 'BRE', pos: 'FWD', raw: 5, cap: false, vc: false },
+          { name: 'Cunha', team: 'WOL', pos: 'FWD', raw: 6, cap: false, vc: false },
+          { name: 'Flekken', team: 'BRE', pos: 'GKP', raw: 2, bench: true },
+          { name: 'Robinson', team: 'FUL', pos: 'DEF', raw: 4, bench: true },
+          { name: 'Rogers', team: 'AVL', pos: 'MID', raw: 3, bench: true },
+          { name: 'Harwood-Bellis', team: 'SOU', pos: 'DEF', raw: 1, bench: true }
+        ],
+        2: [
+          { name: 'Pickford', team: 'EVE', pos: 'GKP', raw: 6, cap: false, vc: false },
+          { name: 'Gabriel', team: 'ARS', pos: 'DEF', raw: 9, cap: false, vc: false },
+          { name: 'Porro', team: 'TOT', pos: 'DEF', raw: 5, cap: false, vc: false },
+          { name: 'Aït-Nouri', team: 'WOL', pos: 'DEF', raw: 4, cap: false, vc: false },
+          { name: 'Palmer', team: 'CHE', pos: 'MID', raw: 11, cap: true, vc: false },
+          { name: 'B.Fernandes', team: 'MUN', pos: 'MID', raw: 7, cap: false, vc: true },
+          { name: 'Son', team: 'TOT', pos: 'MID', raw: 6, cap: false, vc: false },
+          { name: 'Kluivert', team: 'BOU', pos: 'MID', raw: 8, cap: false, vc: false },
+          { name: 'Haaland', team: 'MCI', pos: 'FWD', raw: 9, cap: false, vc: false },
+          { name: 'Wood', team: 'NFO', pos: 'FWD', raw: 7, cap: false, vc: false },
+          { name: 'Joao Pedro', team: 'BHA', pos: 'FWD', raw: 5, cap: false, vc: false },
+          { name: 'Fabianski', team: 'WHU', pos: 'GKP', raw: 2, bench: true },
+          { name: 'Milenkovic', team: 'NFO', pos: 'DEF', raw: 6, bench: true },
+          { name: 'Amad', team: 'MUN', pos: 'MID', raw: 4, bench: true },
+          { name: 'Stewart', team: 'SOU', pos: 'FWD', raw: 1, bench: true }
+        ]
+      };
+
+      const defaultSquad = [
+        { name: 'Onana', team: 'MUN', pos: 'GKP', raw: 4, cap: false, vc: false },
+        { name: 'Virgil', team: 'LIV', pos: 'DEF', raw: 6, cap: false, vc: false },
+        { name: 'J.Timber', team: 'ARS', pos: 'DEF', raw: 6, cap: false, vc: false },
+        { name: 'Hall', team: 'NEW', pos: 'DEF', raw: 5, cap: false, vc: false },
+        { name: 'M.Salah', team: 'LIV', pos: 'MID', raw: 10, cap: true, vc: false },
+        { name: 'Saka', team: 'ARS', pos: 'MID', raw: 8, cap: false, vc: true },
+        { name: 'Maddison', team: 'TOT', pos: 'MID', raw: 6, cap: false, vc: false },
+        { name: 'Bowen', team: 'WHU', pos: 'MID', raw: 5, cap: false, vc: false },
+        { name: 'Jackson', team: 'CHE', pos: 'FWD', raw: 6, cap: false, vc: false },
+        { name: 'Watkins', team: 'AVL', pos: 'FWD', raw: 5, cap: false, vc: false },
+        { name: 'Solanke', team: 'TOT', pos: 'FWD', raw: 4, cap: false, vc: false },
+        { name: 'Sels', team: 'NFO', pos: 'GKP', raw: 3, bench: true },
+        { name: 'Lewis', team: 'MCI', pos: 'DEF', raw: 2, bench: true },
+        { name: 'Iwobi', team: 'FUL', pos: 'MID', raw: 3, bench: true },
+        { name: 'Delap', team: 'IPS', pos: 'FWD', raw: 2, bench: true }
+      ];
+
+      const baseList = poolBySeed[seed] || defaultSquad.map((p, idx) => ({
+        ...p,
+        raw: Math.max(1, ((p.raw + seed + idx + gw) % 10) + 1)
+      }));
+
+      let gross = 0;
+      const squad = baseList.map((item, index) => {
+        const isBench = Boolean(item.bench) || index >= 11;
+        const mult = isBench ? 0 : (item.cap ? 2 : 1);
+        const applied = item.raw * mult;
+        if (!isBench) gross += applied;
+
+        return {
+          element: 1000 + seed * 100 + index,
+          position: index + 1,
+          name: item.name,
+          team: item.team,
+          pos: item.pos,
+          isCaptain: Boolean(item.cap),
+          isVice: Boolean(item.vc),
+          multiplier: mult,
+          rawPts: item.raw,
+          appliedPts: applied,
+          minutes: isBench ? 0 : 90,
+          goals: item.raw >= 10 ? 1 : 0,
+          assists: item.raw >= 8 ? 1 : 0,
+          bonus: item.raw >= 9 ? 2 : 0
+        };
+      });
+
+      const finalScore = existingScore !== '' && existingScore !== undefined ? Number(existingScore) : gross;
+
+      return {
+        entryId: entryId || `DEMO-${seed}`,
+        gw,
+        activeChip: null,
+        hitCost: 0,
+        grossPoints: finalScore,
+        netScore: finalScore,
+        isDemoFallback: true,
+        squad,
+        updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    async function getBootstrapData() {
+      if (bootstrapCache) return bootstrapCache;
+      const raw = await fetchFplJsonWithCorsFallback('bootstrap-static/');
+      const players = {};
+      const teams = {};
+      const posMap = { 1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD' };
+      (raw.teams || []).forEach(t => { teams[t.id] = t.short_name; });
+      (raw.elements || []).forEach(p => {
+        players[p.id] = {
+          id: p.id,
+          name: p.web_name,
+          team: teams[p.team] || '',
+          pos: posMap[p.element_type] || 'MID'
+        };
+      });
+      bootstrapCache = { players, teams };
+      return bootstrapCache;
+    }
+
+    async function fetchManagerLiveGw(entryId, gw, bootstrap, liveEventElements) {
+      const picksData = await fetchFplJsonWithCorsFallback(`entry/${entryId}/event/${gw}/picks/`);
+      const activeChip = picksData.active_chip || null;
+      const hitCost = (picksData.entry_history && picksData.entry_history.event_transfers_cost) || 0;
+
+      let totalLivePoints = 0;
+      const squad = (picksData.picks || []).map(pick => {
+        const meta = bootstrap.players[pick.element] || { name: `Player #${pick.element}`, team: '', pos: '' };
+        const liveEl = liveEventElements[pick.element] || {};
+        const stats = liveEl.stats || {};
+        const rawPts = typeof stats.total_points === 'number' ? stats.total_points : 0;
+
+        let effMult = pick.multiplier;
+        if (activeChip === 'bboost' && pick.position > 11 && effMult === 0) {
+          effMult = 1;
+        }
+        const appliedPts = rawPts * effMult;
+        totalLivePoints += appliedPts;
+
+        return {
+          element: pick.element,
+          position: pick.position,
+          name: meta.name,
+          team: meta.team,
+          pos: meta.pos,
+          isCaptain: pick.is_captain,
+          isVice: pick.is_vice_captain,
+          multiplier: effMult,
+          rawPts,
+          appliedPts,
+          minutes: stats.minutes || 0,
+          goals: stats.goals_scored || 0,
+          assists: stats.assists || 0,
+          bonus: stats.bonus || 0
+        };
+      });
+
+      const netScore = totalLivePoints - hitCost;
+      return {
+        entryId,
+        gw,
+        activeChip,
+        hitCost,
+        grossPoints: totalLivePoints,
+        netScore,
+        isDemoFallback: false,
+        squad,
+        updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    window.refreshAllLinkedFplScores = async function () {
+      const icon = document.getElementById('refreshSpinIcon');
+      if (icon) icon.classList.add('fa-spin');
+
+      let liveApiWorked = false;
+      let syncedSlots = 0;
+
+      try {
+        const bootstrap = await getBootstrapData();
+        const liveGwCache = {};
+
+        for (const match of Object.values(appState.matches)) {
+          const gw = Number(appState.roundGws[match.roundKey] || 15);
+          for (const slot of ['top', 'bottom']) {
+            const team = match[slot];
+            if (!team) continue;
+            const entryId = String(appState.fplIds[team.seed] || '').trim();
+            if (!entryId) continue;
+
+            if (!liveGwCache[gw]) {
+              const liveRaw = await fetchFplJsonWithCorsFallback(`event/${gw}/live/`);
+              const map = {};
+              (liveRaw.elements || []).forEach(el => { map[el.id] = el; });
+              liveGwCache[gw] = map;
+            }
+
+            const liveResult = await fetchManagerLiveGw(entryId, gw, bootstrap, liveGwCache[gw]);
+            team.score = liveResult.netScore;
+            team.hit = liveResult.hitCost;
+            team.lineup = liveResult;
+            liveApiWorked = true;
+            syncedSlots++;
+          }
+        }
+      } catch (err) {
+        // Graceful fallback: populate demo/fallback lineups for linked teams or active QF teams so Lineup modal always works
+        for (const match of Object.values(appState.matches)) {
+          const gw = Number(appState.roundGws[match.roundKey] || 15);
+          for (const slot of ['top', 'bottom']) {
+            const team = match[slot];
+            if (!team) continue;
+            const entryId = String(appState.fplIds[team.seed] || '').trim();
+            const demoLineup = buildDemoLineupForManager(team.seed, team.name, gw, entryId, team.score);
+            if (team.score === '') {
+              team.score = demoLineup.netScore;
+            }
+            team.lineup = demoLineup;
+            syncedSlots++;
+          }
+        }
+      } finally {
+        if (icon) icon.classList.remove('fa-spin');
+      }
+
+      appState.lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      await persistState();
+
+      if (liveApiWorked) {
+        showToast(`Synced live FPL scores & squads (${syncedSlots} slot(s)).`);
+      } else {
+        showToast('FPL API blocked by browser/CORS — loaded fallback squads & scores.');
+      }
+    };
+
+    window.toggleAutoRefresh = function (enabled) {
+      if (autoRefreshInterval) {
+        clearInterval(autoRefreshInterval);
+        autoRefreshInterval = null;
+      }
+      if (enabled) {
+        refreshAllLinkedFplScores();
+        autoRefreshInterval = setInterval(() => {
+          refreshAllLinkedFplScores();
+        }, 60000);
+        showToast('Auto-refresh enabled every 60s.');
+      } else {
+        showToast('Auto-refresh paused.');
+      }
+    };
+
+    /* ========================================================================
+       FPL ENTRY ID CONFIGURATION MODAL (COMMISSIONER)
+       ======================================================================== */
+    window.openFplConfigModal = function () {
+      if (!isCommissioner) return;
+      document.getElementById('gw-qf').value = appState.roundGws.qf || 15;
+      document.getElementById('gw-sf').value = appState.roundGws.sf || 16;
+      document.getElementById('gw-final').value = appState.roundGws.final || 17;
+
+      const grid = document.getElementById('fplSeedInputsGrid');
+      grid.innerHTML = OFFICIAL_SEEDS.map(s => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-950/80 border border-white/15">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-plPurple text-plCyan font-extrabold text-xs flex items-center justify-center">
+              #${s.seed}
+            </span>
+            <span class="font-bold text-sm text-white">${s.name}</span>
+          </div>
+          <input
+            id="fpl-id-seed-${s.seed}"
+            type="text"
+            inputmode="numeric"
+            placeholder="FPL Entry ID"
+            value="${appState.fplIds[s.seed] || ''}"
+            class="w-32 sm:w-36 px-3 py-1.5 rounded-lg bg-slate-900 border border-white/20 text-white font-mono text-sm focus:border-plCyan focus:outline-none"
+          />
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('fplConfigModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeFplConfigModal = function () {
+      const modal = document.getElementById('fplConfigModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveFplEntryIdsAndFetch = async function () {
+      if (!isCommissioner) return;
+      appState.roundGws.qf = parseInt(document.getElementById('gw-qf').value, 10) || 15;
+      appState.roundGws.sf = parseInt(document.getElementById('gw-sf').value, 10) || 16;
+      appState.roundGws.final = parseInt(document.getElementById('gw-final').value, 10) || 17;
+
+      OFFICIAL_SEEDS.forEach(s => {
+        const val = document.getElementById(`fpl-id-seed-${s.seed}`).value.trim();
+        appState.fplIds[s.seed] = val;
+      });
+
+      closeFplConfigModal();
+      await persistState();
+      await refreshAllLinkedFplScores();
+    };
+
+    /* ========================================================================
+       LINEUP MODAL (STARTING XI, BENCH, CAPTAIN & SCORE)
+       ======================================================================== */
+    window.openLineupModal = function (matchId, slot) {
+      const match = appState.matches[matchId];
+      if (!match || !match[slot]) return;
+      const team = match[slot];
+      const gw = appState.roundGws[match.roundKey] || 15;
+      const linkedId = String(appState.fplIds[team.seed] || '').trim();
+      const lineup = team.lineup || buildDemoLineupForManager(team.seed, team.name, gw, linkedId, team.score);
+
+      const headerEl = document.getElementById('lineupModalHeader');
+      headerEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pr-8">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-plPurple border border-purple-300/30 text-plCyan font-extrabold text-sm flex items-center justify-center">
+              #${team.seed}
+            </span>
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">
+                ${team.name} — GW ${gw} Lineup
+              </h3>
+              <p class="text-xs text-slate-400">
+                ${match.round} • ${linkedId ? `FPL ID: <span class="text-plCyan font-mono">${linkedId}</span>` : 'Cup Squad Sheet'}
+                ${lineup.isDemoFallback ? ' • <span class="text-amber-300">Sample / Fallback Squad</span>' : ''}
+              </p>
+            </div>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-festiveGreen border border-emerald-300/30 text-right">
+            <div class="text-[10px] uppercase font-bold text-emerald-200">Match Score</div>
+            <div class="font-display text-xl font-bold text-white leading-none">
+              ${team.score !== '' ? team.score : lineup.netScore} <span class="text-xs font-sans font-normal text-emerald-200">pts</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const starters = lineup.squad.filter(p => p.position <= 11);
+      const bench = lineup.squad.filter(p => p.position > 11);
+
+      const renderPlayerRow = (p) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/80 border border-white/10">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-10 text-center py-0.5 rounded bg-white/10 text-[10px] font-extrabold text-sky-300 shrink-0">
+              ${p.pos}
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm text-white truncate">${p.name}</span>
+                ${p.isCaptain ? '<span class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-black text-[10px]">C</span>' : ''}
+                ${p.isVice ? '<span class="px-1.5 py-0.2 rounded bg-slate-600 text-white font-bold text-[10px]">VC</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-400">
+                ${p.team} • ${p.minutes}m
+                ${p.goals > 0 ? ` • ⚽ ${p.goals}` : ''}
+                ${p.assists > 0 ? ` • 🅰️ ${p.assists}` : ''}
+                ${p.bonus > 0 ? ` • ⭐ +${p.bonus}` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-display text-base font-bold ${p.appliedPts > 0 ? 'text-plCyan' : 'text-slate-400'}">
+              ${p.appliedPts} pts
+            </span>
+            ${p.multiplier > 1 ? `<div class="text-[10px] text-amber-300 font-semibold">${p.rawPts} × ${p.multiplier}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      const bodyEl = document.getElementById('lineupModalBody');
+      bodyEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs">
+          <span>Captain: <strong class="text-amber-300">${(starters.find(p => p.isCaptain) || {}).name || '—'}</strong></span>
+          <span>Chip: <strong class="text-emerald-300 uppercase">${lineup.activeChip || 'None'}</strong></span>
+          <span class="text-slate-400">Synced: ${lineup.updatedAt || 'Ready'}</span>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-2">Starting XI</h4>
+          <div class="space-y-1.5">${starters.map(renderPlayerRow).join('')}</div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Substitutes Bench</h4>
+          <div class="space-y-1.5 opacity-80">${bench.map(renderPlayerRow).join('')}</div>
+        </div>
+      `;
+
+      const modal = document.getElementById('lineupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeLineupModal = function () {
+      const modal = document.getElementById('lineupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    /* ========================================================================
+       COMMISSIONER MATCH CONTROLS: STATUS, MANUAL SCORE, WINNER ADVANCEMENT
+       ======================================================================== */
+    window.cycleMatchStatus = async function (matchId) {
+      if (!isCommissioner) return;
+      const match = appState.matches[matchId];
+      if (!match) return;
+      const order = ['UPCOMING', 'LIVE', 'FINAL'];
+      const nextIdx = (order.indexOf(match.status || 'UPCOMING') + 1) % order.length;
+      match.status = order[nextIdx];
+
+      if (match.status === 'FINAL' && match.top && match.bottom && match.top.score !== '' && match.bottom.score !== '') {
+        const s1 = Number(match.top.score);
+        const s2 = Number(match.bottom.score);
+        if (s1 > s2) applyWinnerLogic(matchId, 'top', matchId === 'final');
+        else if (s2 > s1) applyWinnerLogic(matchId, 'bottom', matchId === 'final');
+      }
+
+      await persistState();
+    };
+
+    window.handleManualScoreChange = async function (matchId, slot, rawVal) {
+      if (!isCommissioner) return;
+      const match = appState.matches[matchId];
+      if (!match || !match[slot]) return;
+
+      match[slot].score = rawVal === '' ? '' : parseInt(rawVal, 10) || 0;
+
+      if (match.top && match.bottom && match.top.score !== '' && match.bottom.score !== '') {
+        const topPts = Number(match.top.score);
+        const botPts = Number(match.bottom.score);
+        if (topPts > botPts) {
+          applyWinnerLogic(matchId, 'top', matchId === 'final');
+        } else if (botPts > topPts) {
+          applyWinnerLogic(matchId, 'bottom', matchId === 'final');
+        }
+      }
+
+      await persistState();
+    };
+
+    window.selectMatchWinner = async function (matchId, slot) {
+      if (!isCommissioner) {
+        openLineupModal(matchId, slot);
+        return;
+      }
+      const match = appState.matches[matchId];
+      if (!match || !match[slot]) return;
+
+      applyWinnerLogic(matchId, slot, matchId === 'final');
+      await persistState();
+    };
+
+    function applyWinnerLogic(matchId, slot, celebrateFinal = false) {
+      const match = appState.matches[matchId];
+      if (!match || !match[slot]) return;
+
+      match.winner = slot;
+      const winningTeam = match[slot];
+
+      if (match.nextMatch) {
+        const nextM = appState.matches[match.nextMatch];
+        const prevEntry = nextM[match.nextSlot];
+        const changedTeam = !prevEntry || prevEntry.seed !== winningTeam.seed;
+
+        nextM[match.nextSlot] = {
+          seed: winningTeam.seed,
+          name: winningTeam.name,
+          score: changedTeam ? '' : prevEntry.score,
+          hit: changedTeam ? 0 : (prevEntry.hit || 0),
+          lineup: changedTeam ? null : (prevEntry.lineup || null)
+        };
+
+        if (changedTeam) {
+          clearDownstreamMatches(match.nextMatch);
+        }
+      }
+
+      if (celebrateFinal && matchId === 'final' && match.winner) {
+        spawnConfettiBurst();
+        openChampionModal();
+      }
+    }
+
+    function clearDownstreamMatches(matchId) {
+      const match = appState.matches[matchId];
+      if (!match) return;
+      match.winner = null;
+      match.status = 'UPCOMING';
+      if (match.nextMatch) {
+        const nextM = appState.matches[match.nextMatch];
+        nextM[match.nextSlot] = null;
+        clearDownstreamMatches(match.nextMatch);
+      }
+    }
+
+    window.openResetConfirmModal = function () {
+      if (!isCommissioner) return;
+      const modal = document.getElementById('resetConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeResetConfirmModal = function () {
+      const modal = document.getElementById('resetConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.confirmResetBracket = async function () {
+      if (!isCommissioner) return;
+      const savedPin = appState.commissionerPin || DEFAULT_COMMISSIONER_PIN;
+      const savedIds = { ...appState.fplIds };
+      const savedGws = { ...appState.roundGws };
+
+      appState = buildDefaultState(savedIds, savedGws, savedPin);
+      closeResetConfirmModal();
+      closeChampionModal();
+      await persistState();
+      showToast('Bracket reset to official Top 8 seeds.');
+    };
+
+    /* ========================================================================
+       RENDERING BRACKET, SEEDS, STATUS BADGES & CHAMPION BANNER
+       ======================================================================== */
+    function renderSeedStrip() {
+      const container = document.getElementById('seedStrip');
+      container.innerHTML = OFFICIAL_SEEDS.map(s => {
+        const hasId = Boolean(appState.fplIds[s.seed]);
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-md bg-plPurple text-plCyan font-extrabold text-xs flex items-center justify-center shrink-0">
+                ${s.seed}
+              </span>
+              <span class="font-bold text-xs sm:text-sm text-white truncate">${s.name}</span>
+              ${hasId ? '<i class="fa-solid fa-link text-[10px] text-emerald-400" title="FPL Entry ID Linked"></i>' : ''}
+            </div>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-festiveGreen/80 text-emerald-100 shrink-0">
+              ${s.qualPts} pts
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatusBadge(match) {
+      const status = match.status || 'UPCOMING';
+      let badgeClasses = 'bg-white/10 text-slate-200 border-white/15';
+      let dotHtml = '';
+
+      if (status === 'LIVE') {
+        badgeClasses = 'bg-red-600/90 text-white border-red-300/50';
+        dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>';
+      } else if (status === 'FINAL') {
+        badgeClasses = 'bg-emerald-600/90 text-white border-emerald-300/50';
+      }
+
+      if (isCommissioner) {
+        return `
+          <button
+            type="button"
+            onclick="cycleMatchStatus('${match.id}')"
+            title="Click to cycle UPCOMING / LIVE / FINAL"
+            class="px-2 py-0.5 rounded-md border ${badgeClasses} text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 hover:opacity-90 transition"
+          >
+            ${dotHtml}<span>${status}</span>
+          </button>
+        `;
+      }
+
+      return `
+        <span class="px-2 py-0.5 rounded-md border ${badgeClasses} text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+          ${dotHtml}<span>${status}</span>
+        </span>
+      `;
+    }
+
+    function renderTeamRow(match, slot) {
+      const team = match[slot];
+      const isWinner = match.winner === slot;
+      const isLoser = match.winner && match.winner !== slot;
+
+      if (!team) {
+        return `
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900/50 border border-dashed border-white/15 text-slate-500 select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-bold flex items-center justify-center">?</span>
+              <span class="text-xs sm:text-sm font-semibold italic">Awaiting Winner...</span>
+            </div>
+            <span class="text-xs font-mono text-slate-600">--</span>
+          </div>
+        `;
+      }
+
+      const rowBg = isWinner
+        ? 'bg-gradient-to-r from-emerald-900/90 to-festiveGreen/90 border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.25)]'
+        : isLoser
+          ? 'bg-slate-900/60 border-white/10 opacity-65'
+          : 'bg-slate-800/80 hover:bg-slate-800 border-white/15';
+
+      const seedBadgeClass = isWinner
+        ? 'bg-amber-400 text-slate-950'
+        : 'bg-plPurple text-white border border-white/20';
+
+      const hasLineup = Boolean(team.lineup && team.lineup.squad && team.lineup.squad.length > 0);
+
+      const scoreHtml = isCommissioner
+        ? `
+          <div onclick="event.stopPropagation()" class="shrink-0">
+            <input
+              type="number"
+              placeholder="PTS"
+              value="${team.score}"
+              aria-label="${team.name} Score"
+              onchange="handleManualScoreChange('${match.id}', '${slot}', this.value)"
+              class="w-14 sm:w-16 text-center font-display font-bold text-sm sm:text-base py-1 px-1.5 rounded-lg bg-slate-950/90 text-white placeholder-slate-500 border ${isWinner ? 'border-emerald-300 text-emerald-300' : 'border-white/20 focus:border-plCyan'} focus:outline-none transition"
+            />
+          </div>
+        `
+        : `
+          <div class="w-14 sm:w-16 text-center font-display font-bold text-sm sm:text-base py-1 px-1.5 rounded-lg bg-slate-950/90 border ${isWinner ? 'border-emerald-300 text-emerald-300' : 'border-white/15 text-white'} shrink-0">
+            ${team.score !== '' ? team.score : '—'}
+          </div>
+        `;
+
+      return `
+        <div
+          onclick="selectMatchWinner('${match.id}', '${slot}')"
+          role="button"
+          tabindex="0"
+          title="${isCommissioner ? `Click to advance ${team.name}` : `Click to inspect ${team.name}'s lineup`}"
+          class="group flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${rowBg} cursor-pointer transition-all duration-150"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-lg ${seedBadgeClass} font-extrabold text-xs flex items-center justify-center shrink-0 shadow">
+              ${team.seed}
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm sm:text-base truncate ${isLoser ? 'line-through text-slate-400' : 'text-white'}">
+                  ${team.name}
+                </span>
+                ${isWinner ? '<i class="fa-solid fa-circle-check text-emerald-300 text-xs shrink-0"></i>' : ''}
+              </div>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openLineupModal('${match.id}', '${slot}')"
+                class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${hasLineup ? 'text-plCyan hover:underline' : 'text-slate-400 hover:text-white'}"
+              >
+                <i class="fa-solid fa-shirt"></i>
+                <span>${hasLineup ? 'Live Lineup' : 'Lineup'}</span>
+              </button>
+            </div>
+          </div>
+
+          ${scoreHtml}
+        </div>
+      `;
+    }
+
+    function renderMatchupCard(matchId) {
+      const match = appState.matches[matchId];
+      const isFinal = matchId === 'final';
+      const gw = appState.roundGws[match.roundKey] || 15;
+
+      const cardBorder = isFinal
+        ? 'border-2 border-amber-400/80 shadow-[0_0_30px_rgba(245,184,46,0.2)]'
+        : 'border border-white/20 shadow-xl';
+
+      const headerBg = isFinal
+        ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-slate-950'
+        : 'bg-plPurple text-white';
+
+      const isTied = match.top && match.bottom &&
+                     match.top.score !== '' && match.bottom.score !== '' &&
+                     Number(match.top.score) === Number(match.bottom.score);
+
+      return `
+        <div class="rounded-2xl bg-slate-900/85 backdrop-blur-md ${cardBorder} overflow-hidden transition-all">
+          <div class="flex items-center justify-between px-3.5 py-2 ${headerBg}">
+            <span class="font-display text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
+              ${isFinal ? '<i class="fa-solid fa-crown"></i>' : '<i class="fa-solid fa-futbol text-plCyan"></i>'}
+              ${match.round} • GW${gw}
+            </span>
+            ${renderStatusBadge(match)}
+          </div>
+
+          <div class="p-3 space-y-2">
+            ${renderTeamRow(match, 'top')}
+            ${renderTeamRow(match, 'bottom')}
+          </div>
+
+          ${isTied ? `
+            <div class="px-3 pb-2.5 text-center">
+              <span class="inline-block w-full py-1 px-2 rounded-lg bg-amber-500/20 border border-amber-400/40 text-[11px] font-semibold text-amber-200">
+                <i class="fa-solid fa-scale-balanced mr-1"></i>
+                ${isCommissioner ? 'Tied! Click advancing manager to break tie.' : 'Tied — Awaiting Tiebreaker'}
+              </span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderSeedStrip();
+
+      const qfGw = appState.roundGws.qf || 15;
+      const sfGw = appState.roundGws.sf || 16;
+      const finalGw = appState.roundGws.final || 17;
+
+      document.getElementById('qfHeaderLabelA').textContent = `GW ${qfGw}`;
+      document.getElementById('qfHeaderLabelB').textContent = `GW ${qfGw}`;
+      document.getElementById('sfHeaderLabelA').textContent = `Semifinal 1 • GW ${sfGw}`;
+      document.getElementById('sfHeaderLabelB').textContent = `Semifinal 2 • GW ${sfGw}`;
+      document.getElementById('finalSubLabel').textContent = `Gameweek ${finalGw} Championship`;
+
+      ['qf1', 'qf2', 'qf3', 'qf4', 'sf1', 'sf2', 'final'].forEach(id => {
+        const el = document.getElementById(`slot-${id}`);
+        if (el) el.innerHTML = renderMatchupCard(id);
+      });
+
+      const updatedLabel = document.getElementById('lastUpdatedLabel');
+      if (updatedLabel) {
+        updatedLabel.innerHTML = appState.lastSyncedAt
+          ? `Last synced: <strong class="text-emerald-300">${appState.lastSyncedAt}</strong> • Click <span class="font-bold text-plCyan">Lineup</span> on any manager to inspect Starting XI &amp; Bench.`
+          : `Anyone opening this link views in Read-Only mode • Commissioner PIN defaults to <strong class="text-amber-300 font-mono">2026</strong> (customizable).`;
+      }
+
+      const finalMatch = appState.matches.final;
+      const champBanner = document.getElementById('championBanner');
+      const champNameDisplay = document.getElementById('championNameDisplay');
+
+      if (finalMatch.winner && finalMatch[finalMatch.winner]) {
+        const champ = finalMatch[finalMatch.winner];
+        champBanner.classList.remove('hidden');
+        champNameDisplay.textContent = `#${champ.seed} ${champ.name}`;
+      } else {
+        champBanner.classList.add('hidden');
+      }
+    }
+
+    /* ========================================================================
+       CHAMPION PODIUM & GROUP CHAT SUMMARY EXPORT
+       ======================================================================== */
+    window.openChampionModal = function () {
+      const finalMatch = appState.matches.final;
+      if (!finalMatch.winner) return;
+      const champ = finalMatch[finalMatch.winner];
+      const runnerUp = finalMatch[finalMatch.winner === 'top' ? 'bottom' : 'top'];
+
+      document.getElementById('modalChampName').textContent = champ.name;
+      document.getElementById('modalChampSubtitle').textContent =
+        `Seed #${champ.seed} • Official FPL Christmas Cup Champion`;
+
+      const finalScoreStr = (champ.score !== '' && runnerUp && runnerUp.score !== '')
+        ? `Defeated #${runnerUp.seed} ${runnerUp.name} (${champ.score} – ${runnerUp.score}) in the Grand Final.`
+        : runnerUp
+          ? `Defeated #${runnerUp.seed} ${runnerUp.name} in the Grand Final.`
+          : 'Crowned Champion of the FPL Christmas Cup.';
+
+      document.getElementById('modalChampPath').innerHTML = `
+        <div class="font-bold text-amber-300"><i class="fa-solid fa-star mr-1"></i> Championship Result</div>
+        <div>${finalScoreStr}</div>
+      `;
+
+      const modal = document.getElementById('championModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeChampionModal = function () {
+      const modal = document.getElementById('championModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    function formatSummaryLine(m) {
+      const t1 = m.top ? `#${m.top.seed} ${m.top.name}${m.top.score !== '' ? ` (${m.top.score})` : ''}` : 'TBD';
+      const t2 = m.bottom ? `#${m.bottom.seed} ${m.bottom.name}${m.bottom.score !== '' ? ` (${m.bottom.score})` : ''}` : 'TBD';
+      const winText = m.winner && m[m.winner] ? ` → ${m[m.winner].name} advances` : '';
+      return `• ${m.shortLabel}: ${t1} vs ${t2}${winText}`;
+    }
+
+    window.exportGroupChatSummary = function () {
+      const finalM = appState.matches.final;
+      const champLine = finalM.winner && finalM[finalM.winner]
+        ? `\n🏆 CHAMPION: #${finalM[finalM.winner].seed} ${finalM[finalM.winner].name.toUpperCase()} 🏆\n`
+        : '';
+
+      const summary = [
+        `🎄 FPL CHRISTMAS CUP — KNOCKOUT UPDATE 🎄`,
+        champLine,
+        `QUARTERFINALS (GW ${appState.roundGws.qf})`,
+        formatSummaryLine(appState.matches.qf1),
+        formatSummaryLine(appState.matches.qf2),
+        formatSummaryLine(appState.matches.qf3),
+        formatSummaryLine(appState.matches.qf4),
+        ``,
+        `SEMIFINALS (GW ${appState.roundGws.sf})`,
+        formatSummaryLine(appState.matches.sf1),
+        formatSummaryLine(appState.matches.sf2),
+        ``,
+        `GRAND FINAL (GW ${appState.roundGws.final})`,
+        formatSummaryLine(appState.matches.final),
+        ``,
+        `Eliminated in Qualifying: #9 Kross (256 tiebreaker pts)`
+      ].filter(line => line !== '').join('\n');
+
+      copyTextSafe(summary, 'Group chat summary copied to clipboard!');
+    };
+
+    function copyTextSafe(text, successMessage) {
+      const helper = document.getElementById('clipboardHelper');
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900/95 border border-plCyan/50 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-snowflake text-plCyan"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /* ========================================================================
+       FALLING SNOW & CHAMPIONSHIP CONFETTI CANVAS
+       ======================================================================== */
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+    let confettiParticles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resizeCanvas();
+      const count = Math.min(100, Math.floor(window.innerWidth / 14));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 3,
+        speedY: 0.55 + Math.random() * 1.25,
+        speedX: -0.35 + Math.random() * 0.7,
+        opacity: 0.3 + Math.random() * 0.5
+      }));
+    }
+
+    function spawnConfettiBurst() {
+      const colors = ['#f5b82e', '#fde047', '#d61c2e', '#00ff85', '#ffffff'];
+      for (let i = 0; i < 130; i++) {
+        confettiParticles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.7) * 16,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 160 + Math.random() * 60
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const flake of snowflakes) {
+        flake.y += flake.speedY;
+        flake.x += flake.speedX;
+        if (flake.y > canvas.height) { flake.y = -5; flake.x = Math.random() * canvas.width; }
+        if (flake.x > canvas.width) flake.x = 0;
+        if (flake.x < 0) flake.x = canvas.width;
+
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        ctx.fill();
+      }
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        p.life -= 1;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+
+        if (p.life <= 0) confettiParticles.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    window.onload = function () {
+      initSnow();
+      animateCanvas();
+      updateRoleUI();
+      initPersistence();
+    };
+  </script>
+</body>
+</html>
